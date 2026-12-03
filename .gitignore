@@ -7,3 +7,4 @@ desktop.ini
 # rotinas locais da apresentação institucional (PDF e verificação)
 tools/pdf/node_modules/
 tools/pdf/saida/
+tools/pdf/cache-mapa/

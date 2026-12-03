@@ -1,15 +1,21 @@
 {
   "name": "uort-institucional-tools",
   "private": true,
-  "description": "Ferramentas locais da apresentação institucional UORT: otimização de fotos e geração do PDF. Não fazem parte do deploy.",
+  "description": "Ferramentas locais da apresentação institucional UORT: otimização de fotos, minimapa, QR Codes, geração do PDF e verificação. Não fazem parte do deploy.",
   "type": "module",
   "scripts": {
     "fotos": "node otimizar-fotos.mjs",
+    "mapa": "node gerar-mapa.mjs",
+    "qr": "node gerar-qr.mjs",
     "pdf": "node gerar-pdf.mjs",
     "verificar": "node verificar.mjs"
   },
   "devDependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "jsqr": "1.4.0",
+    "pbf": "5.2.1",
     "playwright-core": "1.57.0",
+    "qrcode": "1.5.4",
     "sharp": "0.34.4"
   }
 }

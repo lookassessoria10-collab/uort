@@ -6,6 +6,8 @@
 
    Regra de integridade: use somente informações oficiais da UORT.
    Indicadores sem dado oficial ficam com valor null e NÃO aparecem.
+   Os dados do Pronto Atendimento (PA) ficam separados dos dados da
+   estrutura geral da UORT.
    ========================================================================== */
 window.UORT_INST = {
   identidade: {
@@ -23,53 +25,161 @@ window.UORT_INST = {
   fontes: [
     { id: 'estrutura', titulo: 'Estrutura UORT 6.docx', conteudo: 'Estrutura geral: 6º e 11º andar, tecnologia e horário da fisioterapia' },
     { id: 'pa', titulo: 'apresentacao_estrutura_pronto_atendimento_uort.pptx', conteudo: 'Pronto Atendimento: horários, recursos assistenciais e médias semanais' },
-    { id: 'briefing', titulo: 'Briefing institucional da UORT', conteudo: 'Especialidades, tratamentos e posicionamento' },
+    { id: 'briefing', titulo: 'Briefing institucional da UORT', conteudo: 'Especialidades, tratamentos, endereço, telefone e posicionamento' },
   ],
   // Data de referência dos indicadores: preencher quando a UORT informar (ex.: 'novembro de 2026')
   dataReferencia: null,
 
   capitulos: [
-    { id: 'institucional', numero: '01', titulo: 'UORT Institucional' },
-    { id: 'pa', numero: '02', titulo: 'Pronto Atendimento Ortopédico' },
+    { id: 'pa', numero: '01', titulo: 'Pronto Atendimento Ortopédico' },
+    { id: 'institucional', numero: '02', titulo: 'A estrutura por trás do cuidado' },
   ],
 
-  // Menu principal: rótulo → lâmina de destino
+  // Menu principal: rótulo → lâmina de destino (grupo = lâminas que acendem o item)
   menu: [
-    { rotulo: 'UORT', alvo: 'capa', grupo: ['capa', 'estrutura-movimento', 'numeros'] },
-    { rotulo: 'Estrutura', alvo: 'estrutura-fisica', grupo: ['estrutura-fisica'] },
-    { rotulo: 'Especialidades', alvo: 'especialidades', grupo: ['especialidades'] },
-    { rotulo: 'Tecnologia', alvo: 'tecnologia', grupo: ['tecnologia', 'tratamentos', 'fisioterapia'] },
-    { rotulo: 'Pronto Atendimento', alvo: 'pa-abertura', grupo: ['pa-abertura', 'pa-numeros', 'pa-estrutura', 'pa-ambientes', 'pa-fluxo', 'pa-horario', 'encerramento'] },
+    { rotulo: 'Início', alvo: 'capa', grupo: ['capa', 'pa-acesso'] },
+    { rotulo: 'Localização', alvo: 'pa-localizacao', grupo: ['pa-localizacao'] },
+    { rotulo: 'PA em números', alvo: 'pa-numeros', grupo: ['pa-numeros', 'pa-video'] },
+    { rotulo: 'Estrutura do PA', alvo: 'pa-estrutura', grupo: ['pa-estrutura', 'pa-ambientes', 'pa-raiox', 'pa-procedimentos', 'pa-observacao'] },
+    { rotulo: 'Funcionamento', alvo: 'pa-fluxo', grupo: ['pa-fluxo', 'pa-horario'] },
+    { rotulo: 'Conheça a UORT', alvo: 'transicao', grupo: ['transicao', 'numeros', 'estrutura-fisica', 'especialidades', 'tecnologia', 'tratamentos', 'continuidade', 'encerramento'] },
   ],
 
-  // Sequência das lâminas (cada uma = uma página do PDF)
+  // Sequência das lâminas (cada uma = uma página do PDF).
+  // fixa: altura da lâmina fixada, em telas (scroll storytelling); alvos: paradas das setas do teclado.
+  // ancoras: identificadores antigos que continuam funcionando como links (#id).
   laminas: [
-    { id: 'capa', capitulo: 'institucional', titulo: 'Capa', tema: 'dark' },
-    { id: 'estrutura-movimento', capitulo: 'institucional', titulo: 'Uma estrutura dedicada ao movimento', tema: 'light' },
+    { id: 'capa', capitulo: 'pa', titulo: 'Capa', tema: 'dark' },
+    { id: 'pa-acesso', capitulo: 'pa', titulo: 'Acesso imediato', tema: 'teal', fixa: 1.7, alvos: [0.08, 0.96], ancoras: ['pa-abertura'] },
+    { id: 'pa-localizacao', capitulo: 'pa', titulo: 'Localização', tema: 'light', fixa: 3.6, alvos: [0.02, 0.34, 0.6, 0.78, 0.98] },
+    { id: 'pa-numeros', capitulo: 'pa', titulo: 'O PA em números', tema: 'dark', fixa: 2.2, alvos: [0.06, 0.62, 0.98] },
+    { id: 'pa-video', capitulo: 'pa', titulo: 'Por dentro do PA', tema: 'light' },
+    { id: 'pa-estrutura', capitulo: 'pa', titulo: 'Estrutura física e assistencial', tema: 'light', fixa: 3.2, alvos: [0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.95] },
+    { id: 'pa-ambientes', capitulo: 'pa', titulo: 'Conheça nossa estrutura', tema: 'dark', fixa: 3.4, alvos: [0, 0.34, 0.67, 1] },
+    { id: 'pa-raiox', capitulo: 'pa', titulo: 'Raio X digital', tema: 'navy', fixa: 2, alvos: [0.1, 0.96] },
+    { id: 'pa-procedimentos', capitulo: 'pa', titulo: 'Procedimentos e medicação', tema: 'light' },
+    { id: 'pa-observacao', capitulo: 'pa', titulo: 'Observação', tema: 'teal', fixa: 1.8, alvos: [0.1, 0.96] },
+    { id: 'pa-fluxo', capitulo: 'pa', titulo: 'Fluxo assistencial', tema: 'light', fixa: 2.4, alvos: [0.48, 0.98] },
+    { id: 'pa-horario', capitulo: 'pa', titulo: 'Horários', tema: 'dark' },
+    { id: 'transicao', capitulo: 'institucional', titulo: 'A estrutura por trás do cuidado', tema: 'dark', fixa: 1.7, alvos: [0.04, 0.96], ancoras: ['estrutura-movimento'] },
     { id: 'numeros', capitulo: 'institucional', titulo: 'UORT em números', tema: 'dark' },
-    { id: 'estrutura-fisica', capitulo: 'institucional', titulo: 'Estrutura física', tema: 'light', fixa: 2.6, alvos: [0.04, 0.96] },
+    { id: 'estrutura-fisica', capitulo: 'institucional', titulo: 'Estrutura física geral', tema: 'light', fixa: 2.6, alvos: [0.04, 0.96] },
     { id: 'especialidades', capitulo: 'institucional', titulo: 'Especialidades', tema: 'dark' },
-    { id: 'tecnologia', capitulo: 'institucional', titulo: 'Tecnologia e recursos', tema: 'dark' },
-    { id: 'tratamentos', capitulo: 'institucional', titulo: 'Tratamentos e continuidade', tema: 'light', fixa: 2.4, alvos: [0.22, 0.46, 0.72, 0.98] },
-    { id: 'fisioterapia', capitulo: 'institucional', titulo: 'Fisioterapia', tema: 'teal' },
-    { id: 'pa-abertura', capitulo: 'pa', titulo: 'Pronto Atendimento Ortopédico', tema: 'dark', fixa: 2.2, alvos: [0.02, 0.98] },
-    { id: 'pa-numeros', capitulo: 'pa', titulo: 'Pronto Atendimento em números', tema: 'dark' },
-    { id: 'pa-estrutura', capitulo: 'pa', titulo: 'Estrutura própria do PA', tema: 'light', fixa: 3.2, alvos: [0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.95] },
-    { id: 'pa-ambientes', capitulo: 'pa', titulo: 'Conheça os ambientes', tema: 'dark', fixa: 3.4, alvos: [0, 0.5, 1] },
-    { id: 'pa-fluxo', capitulo: 'pa', titulo: 'Do acolhimento à assistência', tema: 'light', fixa: 2.4, alvos: [0.55, 0.98] },
-    { id: 'pa-horario', capitulo: 'pa', titulo: 'Horário e acesso', tema: 'dark' },
-    { id: 'encerramento', capitulo: 'pa', titulo: 'Encerramento', tema: 'dark' },
+    { id: 'tecnologia', capitulo: 'institucional', titulo: 'Tecnologia e equipamentos', tema: 'dark' },
+    { id: 'tratamentos', capitulo: 'institucional', titulo: 'Tratamentos e fisioterapia', tema: 'teal', ancoras: ['fisioterapia'] },
+    { id: 'continuidade', capitulo: 'institucional', titulo: 'Continuidade do cuidado', tema: 'light', fixa: 2.4, alvos: [0.16, 0.36, 0.56, 0.76, 0.98] },
+    { id: 'encerramento', capitulo: 'institucional', titulo: 'Encerramento', tema: 'dark' },
   ],
 
-  pilares: [
-    { id: 'especialidades', titulo: 'Especialidades', texto: '10 áreas de atuação em ortopedia e reumatologia' },
-    { id: 'tecnologia', titulo: 'Recursos tecnológicos', texto: 'SIS, ondas de choque e ultrassom' },
-    { id: 'procedimentos', titulo: 'Procedimentos', texto: '5 salas de procedimentos' },
-    { id: 'fisioterapia', titulo: 'Fisioterapia', texto: 'Sala dedicada no 11º andar' },
-    { id: 'pa', titulo: 'Pronto Atendimento Ortopédico', texto: 'Atendimento sem agendamento prévio' },
+  /* ---------------------------------------------------------------------
+     CAPÍTULO 01 · PRONTO ATENDIMENTO ORTOPÉDICO
+     --------------------------------------------------------------------- */
+  pa: {
+    nome: 'Pronto Atendimento Ortopédico UORT',
+    subtitulo: 'Estrutura, capacidade assistencial e acesso ao cuidado especializado.',
+    acesso: {
+      titulo: 'Salvador já tem acesso imediato.',
+      destaque: 'Pronto Atendimento UORT',
+      texto: 'Atendimento ortopédico sem necessidade de agendamento prévio, com estrutura própria para avaliação médica, exames, procedimentos e observação.',
+      // "acesso imediato" = sem agendamento; não é promessa de ausência de espera
+      nota: '“Acesso imediato” refere-se ao atendimento sem agendamento prévio.',
+      pilares: [
+        { titulo: 'Avaliação ortopédica', texto: 'Consultórios para atendimento médico.' },
+        { titulo: 'Raio X digital', texto: 'Sala de exames de imagem na própria estrutura.' },
+        { titulo: 'Procedimentos', texto: 'Sala para gesso e sutura.' },
+        { titulo: 'Observação assistencial', texto: 'Box com leito de observação.' },
+      ],
+    },
+    indicadores: [
+      { id: 'atendimentos', valor: 88, rotulo: 'atendimentos', periodo: 'por semana' },
+      { id: 'raiox', valor: 67, rotulo: 'exames de raio X', periodo: 'por semana' },
+    ],
+    notaIndicadores: 'Médias semanais fornecidas pela unidade.',
+    // Recursos confirmados. icone: desenho de linha em laminas.js
+    recursos: [
+      { nome: 'Recepção do Pronto Atendimento', texto: 'Acolhimento do paciente na chegada.', icone: 'recepcao' },
+      { nome: 'Sala de triagem', texto: 'Avaliação inicial para organizar o atendimento.', icone: 'triagem' },
+      { nome: 'Consultórios para atendimento médico', texto: 'Ambientes destinados à avaliação médica.', icone: 'consultorio' },
+      { nome: 'Sala de procedimentos', texto: 'Destinada a gesso e sutura.', icone: 'procedimentos' },
+      { nome: 'Box com poltrona', texto: 'Para medicação rápida.', icone: 'medicacao' },
+      { nome: 'Sala de raio X digital', texto: 'Exames de imagem na estrutura do Pronto Atendimento.', icone: 'raiox' },
+      { nome: 'Box com leito de observação', texto: 'Observação de 6 a 12 horas, conforme indicação médica.', icone: 'observacao' },
+    ],
+    raiox: {
+      titulo: 'Recursos de imagem na própria estrutura',
+      complemento: 'Sala de raio X digital disponível na estrutura do Pronto Atendimento UORT.',
+    },
+    procedimentos: {
+      nucleos: [
+        { titulo: 'Procedimentos ortopédicos', itens: ['Sala de procedimentos', 'Gesso', 'Sutura'], foto: 'boxGesso' },
+        { titulo: 'Medicação', itens: ['Box com poltrona para medicação rápida'] },
+      ],
+      nota: 'As condutas são definidas conforme a avaliação médica de cada caso.',
+    },
+    observacao: {
+      destaque: '6 a 12 horas',
+      de: 6,
+      ate: 12,
+      texto: 'Box com leito de observação, conforme necessidade e indicação médica.',
+      nota: 'Recurso disponível quando indicado: nem todos os pacientes passam por observação, e o período varia conforme cada caso.',
+    },
+    fluxo: ['Chegada', 'Recepção', 'Triagem', 'Avaliação médica'],
+    encaminhamentos: ['Raio X', 'Gesso ou sutura', 'Medicação', 'Observação', 'Orientações e acompanhamento'],
+    notaFluxo: 'Fluxo ilustrativo: nem todos os pacientes passam por todas as etapas. Os encaminhamentos dependem da avaliação médica.',
+    horarios: [
+      { dia: 'Segunda', curto: 'Seg', abre: 7, fecha: 19 },
+      { dia: 'Terça', curto: 'Ter', abre: 7, fecha: 19 },
+      { dia: 'Quarta', curto: 'Qua', abre: 7, fecha: 19 },
+      { dia: 'Quinta', curto: 'Qui', abre: 7, fecha: 19 },
+      { dia: 'Sexta', curto: 'Sex', abre: 7, fecha: 19 },
+      { dia: 'Sábado', curto: 'Sáb', abre: 7, fecha: 13 },
+      { dia: 'Domingo', curto: 'Dom', abre: null, fecha: null },
+    ],
+  },
+
+  // Localização confirmada: OpenStreetMap (way 109787628, "Empresarial Thomé de Souza",
+  // Av. ACM 3244) e ficha da UORT no Google Maps (marcador a cerca de 25 m do centro do edifício).
+  // A sala 616 é o endereço cadastrado da clínica; a localização interna do PA não foi
+  // confirmada, por isso a sala não é exibida.
+  localizacao: {
+    titulo: 'Cuidado ortopédico em uma localização estratégica de Salvador',
+    edificio: 'Centro Empresarial Thomé de Souza',
+    logradouro: 'Avenida Antônio Carlos Magalhães, 3244',
+    bairro: 'Caminho das Árvores',
+    cidade: 'Salvador, Bahia',
+    cep: '41820-000',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=UORT%20Ortopedia%20e%20Traumatologia%2C%20Av.%20Ant%C3%B4nio%20Carlos%20Magalh%C3%A3es%2C%203244%2C%20Salvador',
+    qr: '/institucional/img/qr-localizacao.svg',
+    atribuicao: '© colaboradores do OpenStreetMap · OpenMapTiles · OpenFreeMap',
+    atribuicaoUrl: 'https://www.openstreetmap.org/copyright',
+  },
+
+  // Vídeo institucional hospedado no Google Drive (não é copiado para o repositório).
+  // Formato vertical 9:16, 48 segundos; conferido em 03/12/2026: acesso público pelo link.
+  video: {
+    titulo: 'Por dentro do Pronto Atendimento UORT',
+    view: 'https://drive.google.com/file/d/1YfWdR7EKlNFreQcXynZzRDYHlz6z41v0/view',
+    preview: 'https://drive.google.com/file/d/1YfWdR7EKlNFreQcXynZzRDYHlz6z41v0/preview',
+    proporcao: '9 / 16',
+    duracao: '0:48',
+    capa: 'fachadaLetreiro',
+    qr: '/institucional/img/qr-video.svg',
+  },
+
+  // Contatos oficiais (briefing da UORT)
+  contatos: [
+    { tipo: 'telefone', rotulo: 'Central de atendimento', valor: '(71) 3011-1719', href: 'tel:+557130111719' },
   ],
 
-  // Indicadores gerais. valor: null = sem dado oficial → não é exibido.
+  /* ---------------------------------------------------------------------
+     CAPÍTULO 02 · ESTRUTURA GERAL DA UORT
+     --------------------------------------------------------------------- */
+  transicao: {
+    titulo: 'O Pronto Atendimento faz parte de uma estrutura ainda maior',
+    subtitulo: 'Conheça os recursos, especialidades e possibilidades de continuidade assistencial da UORT.',
+  },
+
+  // Indicadores gerais (estrutura geral, separados do PA). valor: null = sem dado oficial → não é exibido.
   indicadores: [
     { id: 'especialidades', valor: 10, rotulo: 'especialidades', fonte: 'briefing' },
     { id: 'consultorios', valor: 5, rotulo: 'consultórios médicos', fonte: 'estrutura' },
@@ -123,38 +233,18 @@ window.UORT_INST = {
   ],
 
   tratamentos: ['Fisioterapia', 'Sistema Super Indutivo', 'Terapia por ondas de choque', 'Infiltração com ácido hialurônico'],
-  etapasCuidado: ['Avaliação médica', 'Definição da conduta', 'Tratamento indicado', 'Acompanhamento e recuperação'],
-
   fisioterapia: { andar: '11º andar', dias: 'Segunda a sexta', horario: 'das 6h30 às 19h' },
 
-  pa: {
-    mensagem: 'Salvador já tem acesso imediato: UORT.',
-    indicadores: [
-      { id: 'atendimentos', valor: 88, rotulo: 'atendimentos', periodo: 'por semana' },
-      { id: 'raiox', valor: 67, rotulo: 'exames de raio X', periodo: 'por semana' },
+  continuidade: {
+    titulo: 'O cuidado não termina no Pronto Atendimento',
+    etapas: [
+      { titulo: 'Pronto Atendimento', texto: 'Atendimento ortopédico sem agendamento prévio.' },
+      { titulo: 'Avaliação especializada', texto: '10 especialidades na estrutura geral da UORT.' },
+      { titulo: 'Tratamentos', texto: 'SIS, ondas de choque e infiltração, quando indicados.' },
+      { titulo: 'Fisioterapia', texto: 'Sala dedicada no 11º andar.' },
+      { titulo: 'Acompanhamento', texto: 'Continuidade conforme a evolução de cada caso.' },
     ],
-    notaIndicadores: 'Médias semanais informadas pela unidade.',
-    recursos: [
-      { nome: 'Recepção do Pronto Atendimento', texto: 'Acolhimento do paciente na chegada.' },
-      { nome: 'Sala de triagem', texto: 'Avaliação inicial para organizar o atendimento.' },
-      { nome: 'Consultórios para atendimento médico', texto: 'Ambientes destinados à avaliação médica.' },
-      { nome: 'Sala de procedimentos', texto: 'Destinada a gesso e sutura.' },
-      { nome: 'Box com poltrona', texto: 'Para medicação rápida.' },
-      { nome: 'Sala de raio X digital', texto: 'Exames de imagem na estrutura do Pronto Atendimento.' },
-      { nome: 'Box com leito de observação', texto: 'Observação de 6 a 12 horas.' },
-    ],
-    fluxo: ['Chegada', 'Recepção', 'Triagem', 'Avaliação médica'],
-    conduta: 'Conduta indicada',
-    encaminhamentos: ['Exames de raio X', 'Procedimentos de gesso ou sutura', 'Medicação', 'Observação', 'Orientações e acompanhamento posterior'],
-    horarios: [
-      { dia: 'Segunda', abre: 7, fecha: 19 },
-      { dia: 'Terça', abre: 7, fecha: 19 },
-      { dia: 'Quarta', abre: 7, fecha: 19 },
-      { dia: 'Quinta', abre: 7, fecha: 19 },
-      { dia: 'Sexta', abre: 7, fecha: 19 },
-      { dia: 'Sábado', abre: 7, fecha: 13 },
-      { dia: 'Domingo', abre: null, fecha: null },
-    ],
+    nota: 'Possibilidades de cuidado disponíveis na UORT, conforme indicação profissional. Nem todos os pacientes passam por todas as etapas.',
   },
 
   // Fotografias reais (otimizadas em /institucional/img; ver tools/pdf/otimizar-fotos.mjs).
@@ -168,9 +258,8 @@ window.UORT_INST = {
     recepcaoGeral: { arquivo: 'geral-recepcao', larguras: [287], w: 287, h: 510, alt: 'Recepção da UORT com o logotipo iluminado ao fundo', legenda: 'Recepção · estrutura geral', pessoas: true },
     corredorGeral: { arquivo: 'geral-corredor', larguras: [382], w: 382, h: 510, alt: 'Corredor da estrutura geral da UORT com portas e sinalização', legenda: 'Estrutura geral' },
   },
+  // Ordem do percurso fotográfico da galeria (somente fotos do PA)
+  galeria: ['fachadaNoite', 'fachadaLetreiro', 'boxGesso', 'ambienteLeito'],
   // true = oculta da apresentação as fotos marcadas com pessoas: true
   ocultarFotosComPessoas: false,
-
-  // Contatos: incluir somente dados oficiais e confirmados pela UORT.
-  contatos: [],
 };

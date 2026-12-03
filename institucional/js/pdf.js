@@ -11,6 +11,14 @@
   const deck = document.getElementById('deck');
   deck.innerHTML = window.UORTLaminas.render({ pdf: true });
   deck.querySelectorAll('.sl').forEach((s) => s.classList.add('is-in'));
+  // mapa da localização no enquadramento fixo (dados locais: funciona sem internet)
+  const mapa = deck.querySelector('.mp');
+  if (mapa && window.UORT_MAPA && window.UORTMapa) {
+    window.UORTMapa.montar(mapa, window.UORT_MAPA);
+    mapa.classList.add('is-final');
+    mapa.dataset.fase = 'final';
+    window.UORTMapa.aplicar(mapa, window.UORTMapa.CAM.estatico, 1);
+  }
 
   const imgs = Array.from(deck.querySelectorAll('img'));
   const fotos = imgs.map((img) => (img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); })).then(() => (img.decode ? img.decode().catch(() => {}) : null)));

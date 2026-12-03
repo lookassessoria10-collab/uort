@@ -44,7 +44,7 @@ try {
     await page.goto(`${url}/institucional`, { waitUntil: 'networkidle' });
     await espera(400);
     const n = await page.locator('.sl').count();
-    ok(n === 15, `${vp.width}×${vp.height}: 15 lâminas renderizadas`);
+    ok(n === 20, `${vp.width}×${vp.height}: 20 lâminas renderizadas`);
     const altura = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0, k = 0; y < altura; y += Math.round(vp.height * 0.5), k++) {
       await page.evaluate((yy) => window.scrollTo(0, yy), y);
@@ -60,14 +60,14 @@ try {
       await page.evaluate(() => window.scrollTo(0, 0));
       await espera(300);
       const lidos = [];
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 50; i++) {
         await page.keyboard.press('ArrowRight');
         await espera(900);
         lidos.push(await page.locator('.nav-count b').textContent());
       }
-      ok(lidos.at(-1).startsWith('15'), `Setas do teclado percorrem as lâminas até a última (${[...new Set(lidos)].join(', ')})`);
+      ok(lidos.at(-1).startsWith('20'), `Setas do teclado percorrem as lâminas até a última (${[...new Set(lidos)].join(', ')})`);
       await page.keyboard.press('Home');
-      await espera(1200);
+      await espera(3000);
       ok((await page.locator('.nav-count b').textContent()).startsWith('01'), 'Tecla Home volta ao início');
       await page.keyboard.press('p');
       ok(await page.evaluate(() => document.documentElement.classList.contains('is-present')), 'Tecla P ativa o modo apresentação');
@@ -81,7 +81,7 @@ try {
       ok(await page.locator('#menu').isVisible(), 'Menu de lâminas abre');
       await page.click('#menu a[href="#pa-horario"]');
       await espera(1500);
-      ok((await page.locator('.nav-count b').textContent()).startsWith('14'), 'Link do menu leva à lâmina 14 (Horário)');
+      ok((await page.locator('.nav-count b').textContent()).startsWith('12'), 'Link do menu leva à lâmina 12 (Horários)');
       // link do PDF
       const href = await page.getAttribute('.nav .npdf', 'href');
       const r = await page.request.get(url + href);
@@ -91,6 +91,28 @@ try {
       await espera(2600);
       const vals = await page.$$eval('#pa-numeros .num .cnt', (els) => els.map((e) => e.textContent));
       ok(vals.join(',') === '88,67', `Contadores do PA terminam em 88 e 67 (${vals.join(', ')})`);
+      // mapa: carregado perto da lâmina, com o marcador da UORT
+      await page.evaluate(() => document.getElementById('pa-localizacao').scrollIntoView());
+      await espera(1500);
+      ok(await page.locator('.mp.is-ok .mp-pin').count() === 1, 'Mapa da localização carregado com o marcador da UORT');
+      ok((await page.getAttribute('#pa-localizacao .mp-acts a.btn', 'href')).startsWith('https://www.google.com/maps/'), 'Botão “Como chegar” abre o Google Maps');
+      // vídeo: nenhum iframe antes do clique; iframe do Drive (/preview) depois
+      ok(await page.locator('#pa-video iframe').count() === 0, 'Vídeo não é carregado antes do clique');
+      await page.evaluate(() => document.getElementById('pa-video').scrollIntoView());
+      await espera(600);
+      await page.click('#pa-video .js-video');
+      const src = await page.getAttribute('#pa-video iframe', 'src');
+      ok(/^https:\/\/drive\.google\.com\/file\/d\/[^/]+\/preview$/.test(src || ''), 'Clique no play cria o player do Google Drive (/preview)');
+      ok(/\/view$/.test(await page.getAttribute('#pa-video a.btn.ghost', 'href')), 'Alternativa “Assistir ao vídeo” abre o link /view');
+      // âncoras antigas continuam funcionando
+      for (const a of ['pa-abertura', 'estrutura-movimento', 'fisioterapia']) ok(await page.locator('#' + a).count() === 1, `Link antigo #${a} continua válido`);
+      // QR Codes do PDF: leitura de volta das imagens
+      const { lerQr, carregarConteudo } = await import('./gerar-qr.mjs');
+      const C = await carregarConteudo();
+      for (const [arq, alvo] of [[C.localizacao.qr, C.localizacao.mapsUrl], [C.video.qr, C.video.view]]) {
+        const svg = await (await page.request.get(url + arq)).text();
+        ok((await lerQr(svg)) === alvo, `QR Code ${arq} leva ao link correto`);
+      }
     }
     await ctx.close();
   }
@@ -108,7 +130,7 @@ try {
     }
     const hscroll = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok(hscroll <= 0, `Celular: sem rolagem horizontal (${hscroll}px)`);
-    const estouro = await page.$$eval('.stage *', (els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1) && !e.closest('svg') && !e.closest('.cp-photo'); }).map((e) => e.className || e.tagName).slice(0, 8));
+    const estouro = await page.$$eval('.stage *', (els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1) && !e.closest('svg') && !e.closest('.cp-photo') && !e.closest('.gal-track'); }).map((e) => e.className || e.tagName).slice(0, 8));
     ok(estouro.length === 0, `Celular: nenhum texto ultrapassa a largura da tela${estouro.length ? ' — ' + estouro.join(', ') : ''}`);
     ok(erros.length === 0, `Celular: sem erros${erros.length ? ': ' + erros.join(' | ') : ''}`);
     await ctx.close();
