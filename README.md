@@ -63,3 +63,76 @@ Textos, capítulos, perguntas do quiz, trilhas e os valores de TV ficam em `js/d
 ## Atalhos na apresentação
 
 `←` `→` navegar · `S` sumário · `F` tela cheia · `Z` ampliar lâmina · `Esc` fechar
+
+---
+
+# Apresentação institucional UORT (`/institucional`)
+
+Apresentação institucional digital, independente da apresentação de comunicação acima
+(arquivos próprios em `institucional/`; nada da raiz foi alterado além do suporte a pastas no `servidor.ps1`).
+
+| Rota | Conteúdo |
+| --- | --- |
+| `/institucional` | versão digital interativa (rolagem com animações, 15 lâminas em 2 capítulos) |
+| `/institucional/pdf/` | versão estática 1920×1080, uma lâmina por página, usada para gerar o PDF |
+| `/institucional/uort-apresentacao-institucional.pdf` | PDF pronto para download (botão **PDF** sempre visível) |
+
+No computador local: abra `ABRIR-APRESENTACAO.bat` e acesse `http://localhost:5173/institucional`.
+
+## Navegação
+
+Menu por capítulo (UORT · Estrutura · Especialidades · Tecnologia · Pronto Atendimento), barra de
+progresso, número da lâmina atual, menu com todas as lâminas e botão de download do PDF.
+
+`→` `PgDn` próxima etapa/lâmina · `←` `PgUp` anterior (no modo apresentação também `↓` `espaço` / `↑`) ·
+`Home` `End` início/fim · `P` modo apresentação · `F` tela cheia · `M` menu · `Esc` sair. Com “reduzir movimento” ativado no
+sistema, as animações são desligadas e cada lâmina aparece no estado final. No celular, as lâminas viram coluna.
+
+## Atualizar os dados
+
+Todo o conteúdo (textos, números, andares, especialidades, equipamentos, PA, horários, fotos) fica em
+**`institucional/js/conteudo.js`**. A versão digital e o PDF leem o mesmo arquivo.
+
+- **Indicadores futuros** (itens de `indicadores` com `futuro: true`: atendimentos mensais/anuais, profissionais, sessões de
+  fisioterapia, procedimentos) estão com `valor: null` e **não aparecem** enquanto forem `null`.
+  Preencha apenas com dados oficiais e informe também `dataReferencia` (ex.: `'novembro de 2026'`).
+- Os números do PA (88 atendimentos e 67 exames de raio X) são **médias semanais**; não convertê-los em
+  médias mensais/anuais nem calcular taxas entre eles.
+- O horário do PA (seg–sex 7h–19h, sáb 7h–13h = 66 h/semana) é calculado a partir de `pa.horarios`.
+- **Fotos com pessoas identificáveis** estão marcadas com `pessoas: true` (fachada à noite e recepção).
+  Confirme a autorização de uso institucional; para retirá-las, use `ocultarFotosComPessoas: true`.
+- **Contatos**: `contatos` está vazio; inclua só dados oficiais e confirmados.
+
+Depois de editar, **regenere o PDF** (abaixo) para que o download fique igual à versão digital.
+
+## Regenerar o PDF e verificar
+
+O PDF é gerado localmente com um Chromium (Chrome/Edge instalados ou o do Playwright) e publicado como
+arquivo estático — nada roda no servidor da Vercel. As ferramentas ficam em `tools/pdf/`
+(fora do deploy, ver `.vercelignore`). Requer Node 18+.
+
+```powershell
+cd tools/pdf
+npm install
+npm run pdf
+```
+
+- `npm run pdf -- --png` também salva uma imagem de cada página em `tools/pdf/saida/` para conferência.
+- `npm run verificar` testa a apresentação anterior (`/`), a nova rota em vários tamanhos de tela,
+  teclado, modo apresentação, menu, link do PDF, contadores, celular e movimento reduzido.
+- `npm run fotos -- <pasta-com-originais>` refaz as fotos otimizadas (sem EXIF) a partir dos originais do Drive.
+- `node servidor.mjs` serve o site em `http://127.0.0.1:5180` (com `/institucional` funcionando como na Vercel).
+
+## Estrutura
+
+```
+institucional/index.html              versão digital
+institucional/pdf/index.html          versão estática para o PDF
+institucional/js/conteudo.js          dados (editar aqui)
+institucional/js/laminas.js           componentes das 15 lâminas (usados pelas duas versões)
+institucional/js/apresentacao.js      animações, rolagem e navegação da versão digital
+institucional/js/pdf.js               preparo da versão estática
+institucional/css/institucional.css   estilos (escopo próprio, não afeta a apresentação anterior)
+institucional/img/                    fotos reais otimizadas
+tools/pdf/                            geração do PDF, verificação e otimização de fotos
+```

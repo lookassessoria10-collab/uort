@@ -9,7 +9,7 @@ $prefixo = "http://localhost:$Porta/"
 $tipos = @{
   '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'
   '.json' = 'application/json; charset=utf-8'; '.svg' = 'image/svg+xml'; '.png' = 'image/png'; '.jpg' = 'image/jpeg'
-  '.jpeg' = 'image/jpeg'; '.webp' = 'image/webp'; '.ico' = 'image/x-icon'; '.mp3' = 'audio/mpeg'; '.mp4' = 'video/mp4'; '.txt' = 'text/plain; charset=utf-8'
+  '.jpeg' = 'image/jpeg'; '.webp' = 'image/webp'; '.ico' = 'image/x-icon'; '.mp3' = 'audio/mpeg'; '.mp4' = 'video/mp4'; '.pdf' = 'application/pdf'; '.txt' = 'text/plain; charset=utf-8'
 }
 
 $servidor = New-Object System.Net.HttpListener
@@ -32,6 +32,8 @@ function Responder($ctx) {
     $caminho = [Uri]::UnescapeDataString($req.Url.AbsolutePath).TrimStart('/')
     if ($caminho -eq '') { $caminho = 'index.html' }
     $arquivo = [IO.Path]::GetFullPath((Join-Path $raiz $caminho))
+    # pastas abrem o index.html delas (ex.: /institucional), como na Vercel
+    if (Test-Path $arquivo -PathType Container) { $arquivo = Join-Path $arquivo 'index.html' }
     if (-not $arquivo.StartsWith($raiz, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $arquivo -PathType Leaf)) {
       $res.StatusCode = 404
       $b = [Text.Encoding]::UTF8.GetBytes('404 - arquivo não encontrado')

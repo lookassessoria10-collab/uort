@@ -1,0 +1,15 @@
+{
+  "name": "uort-institucional-tools",
+  "private": true,
+  "description": "Ferramentas locais da apresentação institucional UORT: otimização de fotos e geração do PDF. Não fazem parte do deploy.",
+  "type": "module",
+  "scripts": {
+    "fotos": "node otimizar-fotos.mjs",
+    "pdf": "node gerar-pdf.mjs",
+    "verificar": "node verificar.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57.0",
+    "sharp": "0.34.4"
+  }
+}
