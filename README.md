@@ -73,7 +73,7 @@ Apresentação institucional digital, independente da apresentação de comunica
 
 | Rota | Conteúdo |
 | --- | --- |
-| `/institucional` | versão digital interativa (rolagem com animações, 15 lâminas em 2 capítulos) |
+| `/institucional` | versão digital interativa (rolagem com animações, 20 lâminas: 12 do Pronto Atendimento + 8 da estrutura geral) |
 | `/institucional/pdf/` | versão estática 1920×1080, uma lâmina por página, usada para gerar o PDF |
 | `/institucional/uort-apresentacao-institucional.pdf` | PDF pronto para download (botão **PDF** sempre visível) |
 
@@ -81,8 +81,9 @@ No computador local: abra `ABRIR-APRESENTACAO.bat` e acesse `http://localhost:51
 
 ## Navegação
 
-Menu por capítulo (UORT · Estrutura · Especialidades · Tecnologia · Pronto Atendimento), barra de
-progresso, número da lâmina atual, menu com todas as lâminas e botão de download do PDF.
+Capítulo 01 · Pronto Atendimento Ortopédico (lâminas 01–12) e Capítulo 02 · A estrutura por trás do cuidado (13–20).
+Menu: Início · Localização · PA em números · Estrutura do PA · Funcionamento · Conheça a UORT. Barra de
+progresso dividida nos dois capítulos (proporcional à extensão de cada um), número da lâmina atual, menu com todas as lâminas e botão de download do PDF.
 
 `→` `PgDn` próxima etapa/lâmina · `←` `PgUp` anterior (no modo apresentação também `↓` `espaço` / `↑`) ·
 `Home` `End` início/fim · `P` modo apresentação · `F` tela cheia · `M` menu · `Esc` sair. Com “reduzir movimento” ativado no
@@ -101,7 +102,15 @@ Todo o conteúdo (textos, números, andares, especialidades, equipamentos, PA, h
 - O horário do PA (seg–sex 7h–19h, sáb 7h–13h = 66 h/semana) é calculado a partir de `pa.horarios`.
 - **Fotos com pessoas identificáveis** estão marcadas com `pessoas: true` (fachada à noite e recepção).
   Confirme a autorização de uso institucional; para retirá-las, use `ocultarFotosComPessoas: true`.
-- **Contatos**: `contatos` está vazio; inclua só dados oficiais e confirmados.
+- **Contatos**: apenas a central de atendimento oficial ((71) 3011-1719). A sala 616 não é exibida porque a
+  localização interna do PA não foi confirmada.
+- **Vídeo** (`video`): exibido a partir do Google Drive (link público). O arquivo **não** fica no repositório; o
+  iframe (/preview) só é criado quando a pessoa clica em reproduzir, e o botão “Assistir ao vídeo” abre o link /view.
+- **Mapa** (`localizacao`): minimapa próprio desenhado com dados do OpenStreetMap (sem API paga). Os dados ficam em
+  `institucional/js/mapa-dados.js` (carregado só perto da lâmina 03) e são gerados por `npm run mapa`.
+  Mantenha a atribuição “© colaboradores do OpenStreetMap”. O Shopping da Bahia aparece como referência da
+  “Região do Iguatemi” (o OpenStreetMap não tem um bairro com esse nome).
+- **QR Codes** do PDF (`img/qr-localizacao.svg`, `img/qr-video.svg`): refeitos com `npm run qr` se os links mudarem.
 
 Depois de editar, **regenere o PDF** (abaixo) para que o download fique igual à versão digital.
 
@@ -119,7 +128,10 @@ npm run pdf
 
 - `npm run pdf -- --png` também salva uma imagem de cada página em `tools/pdf/saida/` para conferência.
 - `npm run verificar` testa a apresentação anterior (`/`), a nova rota em vários tamanhos de tela,
-  teclado, modo apresentação, menu, link do PDF, contadores, celular e movimento reduzido.
+  teclado, modo apresentação, menu, link do PDF, contadores, mapa, vídeo sob demanda, QR Codes, links antigos,
+  celular e movimento reduzido.
+- `npm run mapa` refaz `mapa-dados.js` (OpenStreetMap/OpenFreeMap; cache em `tools/pdf/cache-mapa/`, fora do Git).
+- `npm run qr` refaz os QR Codes e confere a leitura de cada um.
 - `npm run fotos -- <pasta-com-originais>` refaz as fotos otimizadas (sem EXIF) a partir dos originais do Drive.
 - `node servidor.mjs` serve o site em `http://127.0.0.1:5180` (com `/institucional` funcionando como na Vercel).
 
@@ -129,7 +141,9 @@ npm run pdf
 institucional/index.html              versão digital
 institucional/pdf/index.html          versão estática para o PDF
 institucional/js/conteudo.js          dados (editar aqui)
-institucional/js/laminas.js           componentes das 15 lâminas (usados pelas duas versões)
+institucional/js/laminas.js           componentes das 20 lâminas (usados pelas duas versões)
+institucional/js/mapa.js              desenho e câmera do minimapa (lâmina 03)
+institucional/js/mapa-dados.js        dados do mapa gerados por npm run mapa (não editar à mão)
 institucional/js/apresentacao.js      animações, rolagem e navegação da versão digital
 institucional/js/pdf.js               preparo da versão estática
 institucional/css/institucional.css   estilos (escopo próprio, não afeta a apresentação anterior)
