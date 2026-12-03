@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR" data-ui="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#021417">
+  <title>UORT · Estrutura e capacidade assistencial</title>
+  <meta name="description" content="Apresentação institucional da UORT — Ortopedia e Traumatologia, Salvador, Bahia: estrutura, especialidades, tecnologia, tratamentos e Pronto Atendimento Ortopédico.">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <script>
+    // modo celular/retrato e movimento reduzido — definidos antes da primeira pintura
+    (function () {
+      var h = document.documentElement;
+      var mq = window.matchMedia('(max-width: 820px), (max-aspect-ratio: 1/1)');
+      var set = function () { h.classList.toggle('is-mob', mq.matches); window.dispatchEvent(new Event('uort:layout')); };
+      h.classList.toggle('is-mob', mq.matches);
+      if (mq.addEventListener) mq.addEventListener('change', set); else mq.addListener(set);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('is-static');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="/institucional/img/pa-fachada-letreiro-1600.jpg">
+  <link rel="stylesheet" href="/institucional/css/institucional.css">
+</head>
+<body>
+  <a class="sr-only" href="#estrutura-movimento">Pular para o conteúdo</a>
+  <main class="deck" id="deck" aria-label="Apresentação institucional UORT"></main>
+  <noscript><p style="padding:40px;font-family:sans-serif">Esta apresentação precisa de JavaScript. A versão em PDF está disponível em <a href="/institucional/uort-apresentacao-institucional.pdf">uort-apresentacao-institucional.pdf</a>.</p></noscript>
+  <script src="/institucional/js/conteudo.js"></script>
+  <script src="/institucional/js/laminas.js"></script>
+  <script src="/institucional/js/apresentacao.js"></script>
+</body>
+</html>
