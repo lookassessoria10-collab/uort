@@ -207,14 +207,8 @@
 
   /* 04 · O PA EM NÚMEROS -------------------------------------------------- */
   function paNumeros() {
-    const [a, r] = D.pa.indicadores;
+    const c = D.pa.capacidade;
     const marcas = (n) => `<div class="pn-ticks" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`;
-    const bloco = (ind, x, w, limiar, cls) => `
-      <div class="a pn-n ${cls}"${at(x, 300, w)}>
-        <span class="mask"><span class="f num" data-at="${limiar}"${fs(430)}>${cnt(ind.valor)}</span></span>
-        <div class="pn-g" data-at="${limiar + 0.04}">${marcas(ind.valor)}</div>
-        <p class="f pn-l" data-at="${limiar + 0.08}"${fs(38)}><b>${esc(ind.rotulo)}</b> ${esc(ind.periodo)}</p>
-      </div>`;
     return `
       <div class="a"${at(120, 112, 1300)}>
         <p class="ey f rv"${fs(16)}>O Pronto Atendimento em números</p>
@@ -223,9 +217,14 @@
       <svg class="a ov desk pn-svg"${at(0, 0, 1920, 1080)} viewBox="0 0 1920 1080" aria-hidden="true">
         <path class="drw" pathLength="1" d="M990 300V930"/>
       </svg>
-      ${bloco(a, 120, 820, 0.06, 'pn-a')}
-      ${bloco(r, 1080, 740, 0.5, 'pn-r')}
-      <p class="a f pn-nota" data-at=".1"${at(120, 958, 1200)}><span class="f"${fs(17)}>${esc(D.pa.notaIndicadores)}</span></p>`;
+      <div class="a pn-n pn-a"${at(120, 300, 820)}>
+        <span class="mask"><span class="f num" data-at=".06"${fs(380)}>${cnt(c.valor)}</span></span>
+        <div class="pn-g" data-at=".1">${marcas(c.valor)}</div>
+      </div>
+      <div class="a pn-txt"${at(1080, 380, 720)}>
+        <p class="f h" data-at=".5"${fs(56)}>Capacidade de <b class="pn-cy">${c.valor} pacientes</b> por dia.</p>
+        <p class="f ld" data-at=".56"${fs(24)}>${esc(c.texto)}</p>
+      </div>`;
   }
 
   /* 05 · POR DENTRO DO PA (vídeo) ----------------------------------------- */
@@ -327,7 +326,6 @@
   }
   function paRaiox() {
     const R = D.pa.raiox;
-    const ind = D.pa.indicadores.find((i) => i.id === 'raiox');
     const cantos = [[0, 0, 1, 1], [700, 0, -1, 1], [0, 860, 1, -1], [700, 860, -1, -1]].map(([x, y, sx, sy]) => `<path d="M${x} ${y + sy * 46}V${y}H${x + sx * 46}"/>`).join('');
     return `
       <div class="a"${at(120, 112, 860)}>
@@ -335,10 +333,8 @@
         <h2 class="f h rv"${fs(60)}>${esc(R.titulo)}</h2>
       </div>
       <div class="a rx-num"${at(120, 440, 860)}>
-        <span class="mask"><span class="f num" data-at=".6"${fs(300)}>${cnt(ind.valor)}</span></span>
-        <p class="f rx-l" data-at=".64"${fs(38)}><b>${esc(ind.rotulo)}</b> ${esc(ind.periodo)}</p>
-        <p class="f ld rx-c" data-at=".7"${fs(23)}>${esc(R.complemento)}</p>
-        <p class="f rx-src" data-at=".74"${fs(15)}>${esc(D.pa.notaIndicadores)}</p>
+        <p class="f rx-l" data-at=".6"${fs(44)}><b>${esc(R.destaque)}</b></p>
+        <p class="f ld rx-c" data-at=".66"${fs(26)}>${esc(R.complemento)}</p>
       </div>
       <div class="a rx-film"${at(1100, 110, 700, 860)}>
         <svg class="rx-frame" viewBox="0 0 700 860" preserveAspectRatio="none" aria-hidden="true">${cantos}</svg>

@@ -9,6 +9,12 @@
   'use strict';
   const html = document.documentElement;
   const deck = document.getElementById('deck');
+  // ?a4 → páginas na proporção do A4 horizontal (impressão), com o palco centralizado
+  // (a página CSS de 1920 × 1357 tem a proporção do A4 e é ajustada pelo Chromium ao papel de 297 × 210 mm)
+  if (/[?&]a4\b/.test(location.search)) {
+    html.classList.add('is-a4');
+    document.head.insertAdjacentHTML('beforeend', '<style>@page { size: 1920px 1357px; margin: 0; }</style>');
+  }
   deck.innerHTML = window.UORTLaminas.render({ pdf: true });
   deck.querySelectorAll('.sl').forEach((s) => s.classList.add('is-in'));
   // mapa da localização no enquadramento fixo (dados locais: funciona sem internet)

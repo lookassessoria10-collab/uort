@@ -90,11 +90,11 @@ window.UORT_INST = {
         { titulo: 'Observação assistencial', texto: 'Box com leito de observação.' },
       ],
     },
-    indicadores: [
-      { id: 'atendimentos', valor: 88, rotulo: 'atendimentos', periodo: 'por semana' },
-      { id: 'raiox', valor: 67, rotulo: 'exames de raio X', periodo: 'por semana' },
-    ],
-    notaIndicadores: 'Médias semanais fornecidas pela unidade.',
+    // capacidade informada pela unidade (único número do PA exibido)
+    capacidade: {
+      valor: 180, rotulo: 'pacientes', periodo: 'por dia',
+      texto: 'Recepção, triagem, consultórios, raio X digital, procedimentos e observação na mesma estrutura.',
+    },
     // Recursos confirmados. icone: desenho de linha em laminas.js
     recursos: [
       { nome: 'Recepção do Pronto Atendimento', texto: 'Acolhimento do paciente na chegada.', icone: 'recepcao' },
@@ -107,7 +107,8 @@ window.UORT_INST = {
     ],
     raiox: {
       titulo: 'Recursos de imagem na própria estrutura',
-      complemento: 'Sala de raio X digital disponível na estrutura do Pronto Atendimento UORT.',
+      destaque: 'Sala de raio X digital',
+      complemento: 'Disponível na estrutura do Pronto Atendimento UORT, para exames de imagem durante o atendimento.',
     },
     procedimentos: {
       nucleos: [

@@ -97,8 +97,8 @@ Todo o conteúdo (textos, números, andares, especialidades, equipamentos, PA, h
 - **Indicadores futuros** (itens de `indicadores` com `futuro: true`: atendimentos mensais/anuais, profissionais, sessões de
   fisioterapia, procedimentos) estão com `valor: null` e **não aparecem** enquanto forem `null`.
   Preencha apenas com dados oficiais e informe também `dataReferencia` (ex.: `'novembro de 2026'`).
-- Os números do PA (88 atendimentos e 67 exames de raio X) são **médias semanais**; não convertê-los em
-  médias mensais/anuais nem calcular taxas entre eles.
+- O único número do PA exibido é a **capacidade de 180 pacientes por dia** (`pa.capacidade`). O raio X digital é
+  apenas citado, sem quantidade de exames.
 - O horário do PA (seg–sex 7h–19h, sáb 7h–13h = 66 h/semana) é calculado a partir de `pa.horarios`.
 - **Fotos com pessoas identificáveis** estão marcadas com `pessoas: true` (fachada à noite e recepção).
   Confirme a autorização de uso institucional; para retirá-las, use `ocultarFotosComPessoas: true`.

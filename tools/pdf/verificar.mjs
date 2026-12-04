@@ -90,7 +90,7 @@ try {
       await page.evaluate(() => document.getElementById('pa-numeros').scrollIntoView());
       await espera(2600);
       const vals = await page.$$eval('#pa-numeros .num .cnt', (els) => els.map((e) => e.textContent));
-      ok(vals.join(',') === '88,67', `Contadores do PA terminam em 88 e 67 (${vals.join(', ')})`);
+      ok(vals.join(',') === '180', `Contador do PA termina em 180 (${vals.join(', ')})`);
       // mapa: carregado perto da lâmina, com o marcador da UORT
       await page.evaluate(() => document.getElementById('pa-localizacao').scrollIntoView());
       await espera(1500);

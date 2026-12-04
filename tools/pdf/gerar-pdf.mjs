@@ -5,13 +5,16 @@
 //   npm install          (uma vez)
 //   npm run pdf          gera o PDF
 //   npm run pdf -- --png gera também uma imagem PNG de cada página em tools/pdf/saida/
+//   npm run pdf:a4       versão para impressão em A4 horizontal (29,7 × 21 cm)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { iniciarServidor, RAIZ } from './servidor.mjs';
 import { abrirNavegador } from './navegador.mjs';
 
-const DESTINO = join(RAIZ, 'institucional', 'uort-apresentacao-institucional.pdf');
+const A4 = process.argv.includes('--a4');
+const DESTINO = join(RAIZ, 'institucional', A4 ? 'uort-apresentacao-institucional-a4.pdf' : 'uort-apresentacao-institucional.pdf');
 const comPng = process.argv.includes('--png');
+// A4 horizontal: a versão ?a4 usa página CSS de 1920 × 1357 px (proporção do A4), ajustada ao papel 297 × 210 mm.
 
 const { srv, url } = await iniciarServidor();
 const nav = await abrirNavegador();
@@ -22,7 +25,7 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
 
-  await page.goto(`${url}/institucional/pdf/`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/institucional/pdf/${A4 ? '?a4' : ''}`, { waitUntil: 'networkidle' });
   await page.waitForSelector('html[data-pronto="1"]', { timeout: 60000 });
   const falhas = JSON.parse(await page.getAttribute('html', 'data-falhas'));
   if (falhas.length) throw new Error('Fotos que não carregaram: ' + falhas.join(', '));
@@ -41,7 +44,10 @@ try {
   }
 
   const pdf = await page.pdf({
-    width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true,
+    ...(A4
+      ? { width: '297mm', height: '210mm', preferCSSPageSize: false }
+      : { width: '1920px', height: '1080px', preferCSSPageSize: true }),
+    printBackground: true,
     margin: { top: '0', right: '0', bottom: '0', left: '0' }, tagged: true, outline: true,
   });
   await writeFile(DESTINO, pdf);

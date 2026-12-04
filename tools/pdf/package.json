@@ -8,6 +8,7 @@
     "mapa": "node gerar-mapa.mjs",
     "qr": "node gerar-qr.mjs",
     "pdf": "node gerar-pdf.mjs",
+    "pdf:a4": "node gerar-pdf.mjs --a4",
     "verificar": "node verificar.mjs"
   },
   "devDependencies": {

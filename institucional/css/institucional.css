@@ -768,9 +768,9 @@ html:not(.is-static) .mp-p2 { animation-delay: 1.1s; }
 .pn-n .num { display: inline-block; color: #fff; line-height: .8; }
 .pn-r .num { color: var(--cyan); }
 .pn-g { margin-top: calc(34 * var(--u)); }
-.pn-ticks { display: grid; grid-template-columns: repeat(44, 1fr); gap: calc(8 * var(--u)) calc(6 * var(--u)); max-width: calc(740 * var(--u)); }
+.pn-ticks { display: grid; grid-template-columns: repeat(45, 1fr); gap: calc(10 * var(--u)) calc(6 * var(--u)); max-width: calc(800 * var(--u)); }
 .pn-ticks i { height: calc(26 * var(--u)); border-radius: 2px; background: var(--cyan); }
-html:not(.is-static) .pn-ticks i { background: rgba(159, 243, 247, .14); transition: background .25s calc(var(--i) * 14ms); }
+html:not(.is-static) .pn-ticks i { background: rgba(159, 243, 247, .14); transition: background .25s calc(var(--i) * 7ms); }
 html:not(.is-static) .pn-g.on .pn-ticks i { background: var(--cyan); }
 .pn-l { margin-top: calc(26 * var(--u)); font-family: var(--font-head); font-weight: 600; color: var(--mut); line-height: 1.15; }
 .pn-l b { color: #fff; font-weight: 800; }
@@ -971,7 +971,7 @@ html:not(.is-static) .is-in .hr-bar em { opacity: 1; }
 .is-mob .sl--pa-localizacao .mp-card { order: 3; margin: 18px 20px 34px; opacity: 1; transform: none; }
 .is-mob .mp-steps { display: none; }
 .is-mob .pn-n .num { font-size: 150px; }
-.is-mob .pn-ticks { grid-template-columns: repeat(22, 1fr); }
+.is-mob .pn-ticks { grid-template-columns: repeat(30, 1fr); }
 .is-mob .pn-l { font-size: 20px; }
 .is-mob .vd-frame { width: min(78vw, 380px); aspect-ratio: 9 / 16; height: auto; margin: 0 auto; padding: 8px; }
 .is-mob .vd-meta { gap: 24px; }
@@ -1011,3 +1011,12 @@ html:not(.is-static) .is-in .hr-bar em { opacity: 1; }
 .is-mob .fi-hh { font-size: 38px; }
 html.is-mob .ac-node { opacity: 1; transform: none; }
 .mp-ref-e b { left: auto; right: calc(18 * var(--u)); text-align: right; }
+/* PDF para impressão em A4 horizontal (npm run pdf:a4): página 1920 × 1357, palco 16:9 centralizado */
+.is-pdf.is-a4 .sl, .is-pdf.is-a4 .sl-sticky { height: 1357px; }
+.is-pdf.is-a4 .stage > .deco { top: -139px; height: calc(100% + 278px); }
+/* lâmina 04: capacidade (180 pacientes/dia) */
+.pn-txt { display: grid; gap: calc(28 * var(--u)); }
+.pn-txt .h { line-height: 1.1; }
+.pn-cy { color: var(--cyan); font-weight: inherit; }
+.pn-txt .ld { color: var(--mut); }
+.is-pdf.is-a4 body { background: #0b2329; }
